@@ -33,11 +33,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: github/codeql-action/init@v4
-        with:
-          languages: ${{ matrix.language }}
-          build-mode: ${{ matrix.build-mode }}
-
       - name: Select newest Xcode 27
         if: matrix.language == 'swift'
         run: |
@@ -45,11 +40,21 @@ jobs:
           [ -n "$X" ] && sudo xcode-select -s "$X"
           xcodebuild -version
 
-      - name: Build (unsigned) for CodeQL
+      # before init: CodeQL's tracer runs later steps under Rosetta, where Homebrew refuses to install
+      - name: Generate the Xcode project
         if: matrix.language == 'swift'
         run: |
           brew install xcodegen
           xcodegen generate
+
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+
+      - name: Build (unsigned) for CodeQL
+        if: matrix.language == 'swift'
+        run: |
           for s in "Armpit|generic/platform=iOS Simulator" "ArmpitTV|generic/platform=tvOS Simulator" "ArmpitWatch|generic/platform=watchOS Simulator"; do
             xcodebuild -project Armpit.xcodeproj -scheme "${s%%|*}" -destination "${s##*|}" \
               CODE_SIGNING_ALLOWED=NO -skipPackagePluginValidation build -quiet
