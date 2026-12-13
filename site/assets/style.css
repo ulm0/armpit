@@ -14,10 +14,11 @@
   --panel: #f2f0ec;
   --chip: #e8e6e1;
   --ink: #1a1a1a;
-  --muted: #6b6862;
+  --muted: #5e5b55;
   --hair: rgba(0, 0, 0, 0.09);
   --key-border: rgba(0, 0, 0, 0.07);
   --accent: #ff5500;
+  --accent-text: #993300; /* the app's accentText for signal orange on light (legible() on putty-deep) */
   --mark: #f5d9c8; /* cream registration marks, sampled from icon artwork */
 }
 
@@ -29,7 +30,8 @@
     --panel: #26241f;
     --chip: #1a1814;
     --ink: #f2f0ec;
-    --muted: #8a877f;
+    --muted: #9d9a93;
+    --accent-text: #ff5500;
     --hair: rgba(255, 255, 255, 0.08);
     --key-border: rgba(255, 255, 255, 0.06);
   }
@@ -40,7 +42,8 @@
   --panel: #26241f;
   --chip: #1a1814;
   --ink: #f2f0ec;
-  --muted: #8a877f;
+  --muted: #9d9a93;
+  --accent-text: #ff5500;
   --hair: rgba(255, 255, 255, 0.08);
   --key-border: rgba(255, 255, 255, 0.06);
 }
@@ -57,7 +60,7 @@
   padding: 8px 12px;
   cursor: pointer;
 }
-.theme-btn:hover { color: var(--accent); }
+.theme-btn:hover { color: var(--accent-text); }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -83,7 +86,7 @@ body {
   font-family: "JetBrains Mono", ui-monospace, monospace;
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 400;
 }
 
@@ -126,7 +129,7 @@ body {
   margin-bottom: 32px;
 }
 
-.eyebrow { color: var(--accent); letter-spacing: 0.3em; margin-bottom: 12px; }
+.eyebrow { color: var(--accent-text); letter-spacing: 0.3em; margin-bottom: 12px; }
 .eyebrow .dim { color: var(--muted); }
 
 h1 {
@@ -154,8 +157,8 @@ h1 {
   border-radius: 3px;
   padding: 12px 10px;
 }
-.spec .k { color: var(--muted); font-size: 8px; display: block; margin-bottom: 4px; }
-.spec .v { color: var(--ink); font-size: 11px; letter-spacing: 0.08em; }
+.spec .k { color: var(--muted); font-size: 11px; display: block; margin-bottom: 4px; }
+.spec .v { color: var(--ink); font-size: 13px; letter-spacing: 0.08em; }
 
 /* ---- platforms / store cards ---- */
 
@@ -177,7 +180,7 @@ h1 {
 .store-card .ver { color: var(--muted); margin-left: 4px; }
 .store-card p { margin-bottom: 18px; }
 .store-badge { display: inline-block; margin-top: auto; align-self: center; }
-.store-card .soon { margin: auto 0 0; align-self: center; color: var(--accent); font-size: 10px; padding: 20px 0 22px; }
+.store-card .soon { margin: auto 0 0; align-self: center; color: var(--accent-text); font-size: 11px; padding: 20px 0 22px; }
 .store-badge img { display: block; width: 172px; max-width: 100%; height: auto; object-fit: contain; }
 /* official Apple badge per theme: black on light, white on dark (same auto/forced logic as the vars) */
 .store-badge .badge-dark { display: none; }
@@ -206,9 +209,9 @@ h1 {
   font-family: "JetBrains Mono", ui-monospace, monospace;
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 400;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: 10px;
 }
 .card p { color: var(--muted); font-size: 13.5px; }
@@ -246,7 +249,7 @@ h1 {
 .shot:hover { border-color: var(--accent); }
 .shot figcaption {
   color: var(--muted);
-  font-size: 8.5px;
+  font-size: 11px;
   margin-top: 8px;
 }
 
@@ -296,7 +299,7 @@ h1 {
   grid-template-columns: 140px 1fr;
   gap: 14px;
 }
-.release-list .k { color: var(--accent); padding-top: 3px; }
+.release-list .k { color: var(--accent-text); padding-top: 3px; }
 .release-list .d { color: var(--muted); font-size: 13.5px; }
 @media (max-width: 640px) {
   .release-list li { grid-template-columns: 1fr; gap: 4px; }
@@ -313,7 +316,7 @@ footer {
   align-items: baseline;
 }
 footer a { color: var(--ink); text-decoration: none; }
-footer a:hover { color: var(--accent); }
+footer a:hover { color: var(--accent-text); }
 footer .dim { color: var(--muted); margin-left: auto; }
 
 /* ---- privacy / prose pages ---- */
@@ -332,14 +335,14 @@ footer .dim { color: var(--muted); margin-left: auto; }
   letter-spacing: 0.15em;
   font-size: 11px;
   font-weight: 400;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: 14px;
 }
 .prose h3 {
   font-family: "JetBrains Mono", ui-monospace, monospace;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 400;
   color: var(--muted);
   margin: 18px 0 6px;
@@ -347,10 +350,10 @@ footer .dim { color: var(--muted); margin-left: auto; }
 .prose p { margin-bottom: 12px; color: var(--ink); }
 .prose ul { margin: 0 0 12px 18px; }
 .prose li { margin-bottom: 6px; }
-.prose a { color: var(--accent); text-decoration: none; }
+.prose a { color: var(--accent-text); text-decoration: none; }
 .prose a:hover { text-decoration: underline; }
 .back { display: inline-block; margin-bottom: 28px; color: var(--muted); text-decoration: none; }
-.back:hover { color: var(--accent); }
+.back:hover { color: var(--accent-text); }
 
 @media (max-width: 480px) {
   .hero { padding-top: 64px; }

@@ -1,0 +1,110 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "helvetica",
+        "createdAt": "2026-12-13T02:11:03.887Z",
+        "reason": "Claude: detector renderer lacks SF, so the -apple-system stack falls to Helvetica; real Apple visitors get SF per DESIGN.md"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "1px",
+        "createdAt": "2026-12-13T02:11:03.917Z",
+        "reason": "Claude: 1px rounding on the 2px-thick registration-mark strokes of the CSS app-icon logo, not a surface radius"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "11px",
+        "createdAt": "2026-12-13T02:11:03.930Z",
+        "reason": "Claude: site/ is a web port in CSS px; DESIGN.md ramp is the app's pt scale. 11px is the undersized-ui-text floor; 28/48px are the release-version and hero display sizes"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "28px",
+        "createdAt": "2026-12-13T02:11:03.942Z",
+        "reason": "Claude: site/ is a web port in CSS px; DESIGN.md ramp is the app's pt scale. 11px is the undersized-ui-text floor; 28/48px are the release-version and hero display sizes"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "48px",
+        "createdAt": "2026-12-13T02:11:03.955Z",
+        "reason": "Claude: site/ is a web port in CSS px; DESIGN.md ramp is the app's pt scale. 11px is the undersized-ui-text floor; 28/48px are the release-version and hero display sizes"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-12-13T02:11:03.967Z",
+        "reason": "Claude: page bg is DESIGN.md putty #e2e0da, the app's screen background (TE paper), not a generic cream"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-12-13T02:11:03.981Z",
+        "reason": "Claude: DESIGN.md sanctions orange eyebrows above display titles (Signal Orange roles); same pattern as the app's screen headers"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "site/privacy/index.html"
+        ],
+        "createdAt": "2026-12-13T02:11:03.994Z",
+        "reason": "Claude: page bg is DESIGN.md putty #e2e0da, the app's screen background (TE paper), not a generic cream"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "site/privacy/index.html"
+        ],
+        "createdAt": "2026-12-13T02:11:04.007Z",
+        "reason": "Claude: DESIGN.md sanctions orange eyebrows above display titles (Signal Orange roles); same pattern as the app's screen headers"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "site/releases/index.html"
+        ],
+        "createdAt": "2026-12-13T02:11:04.023Z",
+        "reason": "Claude: page bg is DESIGN.md putty #e2e0da, the app's screen background (TE paper), not a generic cream"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "site/releases/index.html"
+        ],
+        "createdAt": "2026-12-13T02:11:04.038Z",
+        "reason": "Claude: DESIGN.md sanctions orange eyebrows above display titles (Signal Orange roles); same pattern as the app's screen headers"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "site/support/index.html"
+        ],
+        "createdAt": "2026-12-13T02:11:04.051Z",
+        "reason": "Claude: page bg is DESIGN.md putty #e2e0da, the app's screen background (TE paper), not a generic cream"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "site/support/index.html"
+        ],
+        "createdAt": "2026-12-13T02:11:04.063Z",
+        "reason": "Claude: DESIGN.md sanctions orange eyebrows above display titles (Signal Orange roles); same pattern as the app's screen headers"
+      }
+    ]
+  }
+}
