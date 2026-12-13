@@ -4,7 +4,9 @@ Armpit is free software: you can redistribute it and/or modify it under the
 terms of the GNU General Public License as published by the Free Software
 Foundation, version 3 (see [LICENSE](LICENSE)).
 
-Copyright (C) 2026 Pierre Ugaz and Armpit contributors.
+Copyright (C) 2026 Pierre Ugaz and Armpit contributors. Outside contributions are
+accepted under the [Contributor License Agreement](CLA.md), so the copyright
+holders can grant this permission for the whole Program.
 
 ## Additional permission under GNU GPL version 3 section 7
 
