@@ -13,6 +13,9 @@ on:
       - .swiftlint.yml
       - .github/workflows/lint.yml
 
+permissions:
+  contents: read
+
 jobs:
   swiftlint:
     runs-on: ubuntu-latest
