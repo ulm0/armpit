@@ -1,0 +1,99 @@
+/* Armpit Watch — Deutsch. */
+
+"%@ used" = "%@ belegt";
+"%lld tracks" = "%lld Titel";
+"Albums" = "Alben";
+"Connect Bluetooth headphones" = "Bluetooth-Kopfhörer verbinden";
+"Couldn't load" = "Laden fehlgeschlagen";
+"Delete all" = "Alle löschen";
+"Download" = "Laden";
+"Download failed" = "Download fehlgeschlagen";
+"Downloaded" = "Geladen";
+"Downloading %lld/%lld" = "Lädt %lld/%lld";
+"Downloads" = "Downloads";
+"Favorites" = "Favoriten";
+"Library" = "Mediathek";
+"No downloads yet" = "Noch keine Downloads";
+"Not enough space (%@ free)" = "Nicht genug Speicher (%@ frei)";
+"Server unreachable" = "Server nicht erreichbar";
+"HTTP %lld" = "HTTP %lld";
+"Cancelled" = "Abgebrochen";
+"Nothing playing" = "Nichts in Wiedergabe";
+"Offline" = "Offline";
+"Pick something in Library" = "Wähle etwas in der Mediathek";
+"Play something in Armpit on your iPhone" = "Spiele etwas in Armpit auf deinem iPhone";
+"Playlists" = "Playlists";
+"UP NEXT" = "ALS NÄCHSTES";
+"Discover" = "Entdecken";
+"recently added" = "kürzlich hinzugefügt";
+"most played" = "am meisten gespielt";
+"jump back in" = "weiterhören";
+"surprise me" = "überrasch mich";
+"Album" = "Album";
+"Playlist" = "Playlist";
+"Queue" = "Warteschlange";
+"Up Next" = "Als Nächstes";
+"AutoPlay" = "Automatisch";
+"Clear" = "Leeren";
+
+"search" = "suchen";
+"no matches" = "keine Treffer";
+
+
+/* UX pass: icon-button accessibility labels + state feedback */
+"More" = "Mehr";
+"Minimize" = "Minimieren";
+"Add to playlist" = "Zur Playlist hinzufügen";
+"Add to queue" = "Zur Warteschlange hinzufügen";
+"Play next" = "Als Nächstes";
+"Equalizer" = "Equalizer";
+"Output" = "Ausgabe";
+"Favorite" = "Favorit";
+"Go to album" = "Zum Album";
+"Go to artist" = "Zum Interpreten";
+"Copy link" = "Link kopieren";
+"Open" = "Öffnen";
+"Settings" = "Einstellungen";
+"Delete" = "Löschen";
+"Volume" = "Lautstärke";
+"Play" = "Wiedergabe";
+"Pause" = "Pause";
+"Previous" = "Zurück";
+"Next" = "Weiter";
+"Shuffle" = "Zufall";
+"Repeat" = "Wiederholen";
+"Lyrics" = "Songtext";
+"Sleep" = "Sleeptimer";
+"Search" = "Suchen";
+"Nothing here" = "Nichts hier";
+
+
+/* 2026-08 sweep: retry/stream errors, downloads confirm, remote pairing, playlist sort */
+"Retry" = "Erneut";
+"Can't stream — check server" = "Kein Stream — Server prüfen";
+"Delete all downloads?" = "Alle Downloads löschen?";
+"Cancel" = "Abbrechen";
+"iPhone unreachable" = "iPhone nicht erreichbar";
+"Open Armpit on iPhone to set up" = "Öffne Armpit auf dem iPhone zum Einrichten";
+"Seek" = "Spulen";
+
+/* playlist sort labels — button is 9pt, keep translations ≤ 8 chars */
+"Sort" = "Sortieren";
+"order" = "folge";
+"artist" = "künstler";
+"added" = "datum";
+"played" = "gehört";
+
+/* 2026-12 watch design pass: artists, edit mode, source tag, server switch */
+"Artists" = "Interpreten";
+"Artist" = "Interpret";
+"%lld albums" = "%lld Alben";
+"Edit" = "Bearbeiten";
+"Done" = "Fertig";
+"Remove" = "Entfernen";
+"Server changed on iPhone" = "Server auf dem iPhone gewechselt";
+"Playing on Watch" = "Läuft auf der Watch";
+"Controlling iPhone" = "Steuert das iPhone";
+"Show iPhone" = "iPhone zeigen";
+"Show Watch" = "Watch zeigen";
+"on iPhone" = "auf dem iPhone";

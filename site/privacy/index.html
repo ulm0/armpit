@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Armpit — Privacy Policy</title>
+<meta name="description" content="Privacy policy for the Armpit music player on iPhone, iPad, Mac, Apple TV, and Apple Watch.">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="robots" content="index,follow">
+<script>const t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElement.dataset.theme=t;</script>
+</head>
+<body>
+<button id="theme-btn" class="mono theme-btn" aria-label="Color theme">theme · auto</button>
+<main class="wrap prose">
+
+  <header>
+    <a class="mono back" href="/">‹ Armpit</a>
+    <p class="mono eyebrow">Privacy Policy</p>
+    <h1>privacy.</h1>
+    <p class="mono date">Effective July 10, 2026</p>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <p>Armpit is a music player for self-hosted Navidrome media servers, available on iPhone, iPad, Mac, Apple TV, and Apple Watch. It has no accounts, no analytics, no advertising, and no tracking of any kind.</p>
+    <p><strong>The developer collects no data. None.</strong> Armpit has no server-side component operated by the developer. Everything the app does happens between your devices, your own media server, and your own private iCloud account.</p>
+  </section>
+
+  <section>
+    <h2>Data the developer collects</h2>
+    <p>Nothing. Armpit contains no analytics SDKs, no crash-reporting services, no advertising identifiers, and no telemetry. The app never contacts any server operated by or on behalf of the developer. The developer cannot see your listening habits, your server address, your credentials, or anything else about your use of the app.</p>
+  </section>
+
+  <section>
+    <h2>Your media server</h2>
+    <p>Armpit connects directly to the media server you configure (a Navidrome server you own or have been given access to). Audio streams, album artwork, metadata, search queries, lyrics, and playlists travel directly between your device and that server — often over your local network. The privacy of that data is governed by whoever operates that server, which is typically you.</p>
+    <p>Playback reporting ("scrobbles") — which tracks you played and when — is sent only to your own media server. It goes nowhere else.</p>
+  </section>
+
+  <section>
+    <h2>Credentials</h2>
+    <p>Your server URL, username, and password/token are stored in the device's Keychain, Apple's encrypted credential store. On iPhone, iPad, and Mac, the Keychain item may sync between your own devices through iCloud Keychain, which is end-to-end encrypted by Apple. The developer has no access to these credentials at any point.</p>
+  </section>
+
+  <section>
+    <h2>iCloud sync</h2>
+    <p>To make setup seamless across your devices, Armpit can sync your server list, app settings, and preferences (such as EQ presets and accent color) through <em>your</em> private iCloud account, using Apple's CloudKit private database (with end-to-end-encrypted fields for sensitive values) and NSUbiquitousKeyValueStore.</p>
+    <p>This data lives in your personal iCloud account and is accessible only to your Apple ID and your devices. The developer cannot read, access, or recover any of it. If you don't use iCloud, the app works entirely locally.</p>
+  </section>
+
+  <section>
+    <h2>Downloads and local data</h2>
+    <p>Music you download for offline playback, cached artwork, and the app's local library index are stored on the device itself, inside the app's sandboxed container. They never leave the device except as part of your own device backups (which you control through iOS/macOS backup settings). Deleting the app deletes this data.</p>
+  </section>
+
+  <section>
+    <h2>Per-platform notes</h2>
+    <h3>iPhone and iPad</h3>
+    <p>Behave as described above: Keychain (with optional iCloud Keychain sync), private iCloud sync, local downloads, direct server connections. CarPlay on iPhone is a display of the same app — it introduces no additional data flows.</p>
+    <h3>Mac</h3>
+    <p>Identical to iPhone/iPad, including Keychain with optional iCloud Keychain sync and private iCloud sync.</p>
+    <h3>Apple TV</h3>
+    <p>Connects directly to your media server like the other platforms. Credentials are stored in the device Keychain. The Top Shelf extension shows recently played and newly added albums by querying your own server; that data is fetched and displayed locally and shared with no one.</p>
+    <h3>Apple Watch</h3>
+    <p>The Watch app works standalone: it streams from your server and stores downloads on the watch itself. It can receive your server credentials from the paired iPhone using Apple's Watch Connectivity framework — an encrypted, device-to-device Apple channel. Credentials on the watch are stored in the watch's Keychain. Playback reporting from the watch goes only to your server.</p>
+  </section>
+
+  <section>
+    <h2>Third parties</h2>
+    <p>Armpit uses no third-party services. Beyond Apple's own system frameworks, the only non-Apple component is the open-source <a href="https://github.com/dimitris-c/AudioStreaming">AudioStreaming</a> audio engine library, which performs no network calls of its own — it only plays the audio Armpit fetches from your server.</p>
+    <p>There are no ads, no analytics providers, no crash reporters, and no data brokers involved in any part of the app.</p>
+  </section>
+
+  <section>
+    <h2>Children</h2>
+    <p>Armpit does not collect data from anyone, including children. There is nothing to collect.</p>
+  </section>
+
+  <section>
+    <h2>Changes to this policy</h2>
+    <p>If this policy ever changes, the updated version will be posted at this address with a new effective date. Since the app collects nothing, changes are expected to be rare and editorial.</p>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>Questions about this policy or the app: <a href="mailto:armpit@ulm0.com">armpit@ulm0.com</a>.</p>
+  </section>
+
+  <footer>
+    <a class="mono" href="/">Home</a>
+    <a class="mono" href="/support/">Support</a>
+    <a class="mono" href="/releases/">Releases</a>
+  </footer>
+
+</main>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

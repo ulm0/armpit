@@ -1,0 +1,369 @@
+/* Armpit site — TE design language, ported from Sources/Theme/Theme.swift */
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/JetBrainsMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #e2e0da;
+  --panel: #f2f0ec;
+  --chip: #e8e6e1;
+  --ink: #1a1a1a;
+  --muted: #6b6862;
+  --hair: rgba(0, 0, 0, 0.09);
+  --key-border: rgba(0, 0, 0, 0.07);
+  --accent: #ff5500;
+  --mark: #f5d9c8; /* cream registration marks, sampled from icon artwork */
+}
+
+/* dark palette twice: system-dark unless the toggle forces light, and toggle-forced dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #161512;
+    --panel: #26241f;
+    --chip: #1a1814;
+    --ink: #f2f0ec;
+    --muted: #8a877f;
+    --hair: rgba(255, 255, 255, 0.08);
+    --key-border: rgba(255, 255, 255, 0.06);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #161512;
+  --panel: #26241f;
+  --chip: #1a1814;
+  --ink: #f2f0ec;
+  --muted: #8a877f;
+  --hair: rgba(255, 255, 255, 0.08);
+  --key-border: rgba(255, 255, 255, 0.06);
+}
+
+.theme-btn {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  background: var(--chip);
+  color: var(--ink);
+  border: 1px solid var(--key-border);
+  border-radius: 3px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.theme-btn:hover { color: var(--accent); }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 30px;
+}
+
+/* mono labels — uppercase + tracked, like mono() in Theme.swift */
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+/* ---- hero ---- */
+
+.hero { padding: 96px 0 64px; }
+
+.icon-square {
+  width: 64px;
+  height: 64px;
+  background: var(--accent);
+  border-radius: 5px;
+  position: relative;
+  margin-bottom: 10px;
+}
+.icon-square .m {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  color: var(--mark);
+}
+.icon-square .m::before,
+.icon-square .m::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  border-radius: 1px;
+}
+.icon-square .m::before { left: 5px; top: 0; width: 2px; height: 12px; }
+.icon-square .m::after  { left: 0; top: 5px; width: 12px; height: 2px; }
+.icon-square .tl { top: 9px; left: 9px; }
+.icon-square .tr { top: 9px; right: 9px; }
+.icon-square .bl { bottom: 9px; left: 9px; }
+.icon-square .br { bottom: 9px; right: 9px; }
+
+.icon-underline {
+  width: 64px;
+  height: 2px;
+  background: var(--muted);
+  margin-bottom: 32px;
+}
+
+.eyebrow { color: var(--accent); letter-spacing: 0.3em; margin-bottom: 12px; }
+.eyebrow .dim { color: var(--muted); }
+
+h1 {
+  font-size: clamp(34px, 7vw, 48px);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  margin-bottom: 18px;
+}
+
+.sub { color: var(--muted); max-width: 420px; }
+
+/* ---- spec tiles (welcome-screen motif) ---- */
+
+.specs {
+  display: flex;
+  gap: 6px;
+  margin-top: 36px;
+  max-width: 420px;
+}
+.spec {
+  flex: 1;
+  background: var(--panel);
+  border: 1px solid var(--key-border);
+  border-radius: 3px;
+  padding: 12px 10px;
+}
+.spec .k { color: var(--muted); font-size: 8px; display: block; margin-bottom: 4px; }
+.spec .v { color: var(--ink); font-size: 11px; letter-spacing: 0.08em; }
+
+/* ---- platforms / store cards ---- */
+
+.section-label {
+  color: var(--muted);
+  border-top: 1px solid var(--hair);
+  padding-top: 14px;
+  margin-bottom: 18px;
+}
+
+.stores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+  padding-bottom: 56px;
+}
+.store-card { display: flex; flex-direction: column; }
+.stores .store-card h2 { text-transform: none; } /* iOS / iPadOS / macOS / tvOS keep Apple casing */
+.store-card .ver { color: var(--muted); margin-left: 4px; }
+.store-card p { margin-bottom: 18px; }
+.store-badge { display: inline-block; margin-top: auto; align-self: center; }
+.store-card .soon { margin: auto 0 0; align-self: center; color: var(--accent); font-size: 10px; padding: 20px 0 22px; }
+.store-badge img { display: block; width: 172px; max-width: 100%; height: auto; object-fit: contain; }
+/* official Apple badge per theme: black on light, white on dark (same auto/forced logic as the vars) */
+.store-badge .badge-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .badge-light { display: none; }
+  :root:not([data-theme="light"]) .badge-dark { display: block; }
+}
+:root[data-theme="dark"] .badge-light { display: none; }
+:root[data-theme="dark"] .badge-dark { display: block; }
+
+/* ---- features ---- */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+  padding-bottom: 72px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--key-border);
+  border-radius: 4px;
+  padding: 20px 18px;
+}
+.card h2 {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.card p { color: var(--muted); font-size: 13.5px; }
+
+/* ---- screenshots ---- */
+
+.shots-wide {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.shots-wide .mac { grid-column: 1 / -1; }
+.shots-watch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  padding-bottom: 72px;
+}
+.shots-watch .shot { flex: 1 1 140px; max-width: 220px; }
+.shot {
+  background: var(--panel);
+  border: 1px solid var(--key-border);
+  border-radius: 4px;
+  padding: 8px;
+  margin: 0;
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  cursor: zoom-in;
+}
+.shot:hover { border-color: var(--accent); }
+.shot figcaption {
+  color: var(--muted);
+  font-size: 8.5px;
+  margin-top: 8px;
+}
+
+.lightbox {
+  margin: auto; /* the global `* { margin: 0 }` reset kills dialog auto-centering — restore it */
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: none;
+  max-height: none;
+}
+.lightbox::backdrop { background: rgba(0, 0, 0, 0.85); }
+.lightbox img {
+  display: block;
+  max-width: 92vw;
+  max-height: 88vh;
+  border-radius: 4px;
+  cursor: zoom-out;
+}
+
+@media (max-width: 640px) {
+  .shots-wide { grid-template-columns: 1fr; }
+}
+
+/* ---- release notes ---- */
+
+.release { max-width: 680px; padding-bottom: 72px; }
+.release-head { display: flex; align-items: baseline; gap: 14px; }
+.release-ver { font-size: 28px; font-weight: 300; letter-spacing: -0.02em; }
+/* on the prose page, undo the mono h2 treatment for the version number */
+.prose h2.release-ver {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--ink);
+  margin-bottom: 0;
+}
+.release-date { color: var(--muted); }
+.release-intro { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+.release-list { list-style: none; margin-top: 22px; }
+.release-list li {
+  border-top: 1px solid var(--hair);
+  padding: 12px 0;
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 14px;
+}
+.release-list .k { color: var(--accent); padding-top: 3px; }
+.release-list .d { color: var(--muted); font-size: 13.5px; }
+@media (max-width: 640px) {
+  .release-list li { grid-template-columns: 1fr; gap: 4px; }
+}
+
+/* ---- footer ---- */
+
+footer {
+  border-top: 1px solid var(--hair);
+  padding: 26px 0 48px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  align-items: baseline;
+}
+footer a { color: var(--ink); text-decoration: none; }
+footer a:hover { color: var(--accent); }
+footer .dim { color: var(--muted); margin-left: auto; }
+
+/* ---- privacy / prose pages ---- */
+
+.prose { max-width: 680px; padding-bottom: 72px; }
+.prose header { padding: 72px 0 40px; }
+.prose h1 { margin-bottom: 8px; }
+.prose .date { color: var(--muted); }
+.prose section {
+  border-top: 1px solid var(--hair);
+  padding: 26px 0;
+}
+.prose h2 {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.prose h3 {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--muted);
+  margin: 18px 0 6px;
+}
+.prose p { margin-bottom: 12px; color: var(--ink); }
+.prose ul { margin: 0 0 12px 18px; }
+.prose li { margin-bottom: 6px; }
+.prose a { color: var(--accent); text-decoration: none; }
+.prose a:hover { text-decoration: underline; }
+.back { display: inline-block; margin-bottom: 28px; color: var(--muted); text-decoration: none; }
+.back:hover { color: var(--accent); }
+
+@media (max-width: 480px) {
+  .hero { padding-top: 64px; }
+  .specs { flex-direction: row; }
+  .wrap { padding: 0 22px; }
+}
+
+.prose code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.88em;
+  background: var(--panel);
+  border: 1px solid var(--hair);
+  border-radius: 3px;
+  padding: 1px 5px;
+  white-space: nowrap;
+}

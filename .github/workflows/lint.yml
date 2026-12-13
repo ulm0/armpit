@@ -1,0 +1,37 @@
+name: Lint
+
+on:
+  pull_request:
+    paths:
+      - "**/*.swift"
+      - .swiftlint.yml
+      - .github/workflows/lint.yml
+  push:
+    branches: [main]
+    paths:
+      - "**/*.swift"
+      - .swiftlint.yml
+      - .github/workflows/lint.yml
+
+jobs:
+  swiftlint:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/realm/swiftlint:latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Run SwiftLint
+        run: |
+          swiftlint lint --reporter codeclimate > gl-code-quality-report.json || LINT_STATUS=$?
+          # the codeclimate report is machine-readable only, so a red job says nothing in the log.
+          # Count the error-severity violations per rule id here — swiftlint's own exit code is still the gate.
+          swiftlint lint --quiet 2>/dev/null | grep " error: " | sed -e 's/.*(\(.*\))$/\1/' | sort | uniq -c | sort -rn || true
+          exit ${LINT_STATUS:-0}
+
+      - name: Upload code quality report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: code-quality-report
+          path: gl-code-quality-report.json

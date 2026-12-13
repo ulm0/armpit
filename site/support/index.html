@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Armpit — Support</title>
+<meta name="description" content="Support for the Armpit music player on iPhone, iPad, Mac, Apple TV, and Apple Watch.">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="robots" content="index,follow">
+<script>const t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElement.dataset.theme=t;</script>
+</head>
+<body>
+<button id="theme-btn" class="mono theme-btn" aria-label="Color theme">theme · auto</button>
+<main class="wrap prose">
+
+  <header>
+    <a class="mono back" href="/">‹ Armpit</a>
+    <p class="mono eyebrow">Support</p>
+    <h1>support.</h1>
+    <p class="mono date">iPhone · iPad · Mac · Apple TV · Apple Watch</p>
+  </header>
+
+  <section>
+    <h2>Connecting to your server</h2>
+    <p>Armpit works with Navidrome. On first launch, choose <em>Connect a server</em> and enter the full server URL including the scheme and port — for example <code>https://music.example.com</code> or <code>http://192.168.1.10:4533</code> — plus your server username and password. If the connection fails, verify the URL opens in a browser from the same network, and that the account works in Navidrome's own web UI.</p>
+    <p>Smart playlists you build in Armpit are created as real server-side playlists on your Navidrome server.</p>
+  </section>
+
+  <section>
+    <h2>Self-signed certificates</h2>
+    <p>Servers using a self-signed HTTPS certificate are supported with the <em>Allow self-signed certificate</em> toggle at sign-in. Browsing, artwork, and metadata all work. One known limitation: on Apple Watch and Apple TV, audio streaming from a self-signed server is not possible because system playback uses its own connection — downloads on the watch still work, and a properly trusted certificate (or plain HTTP on a trusted local network) removes the limitation entirely.</p>
+  </section>
+
+  <section>
+    <h2>Downloads</h2>
+    <p>On iPhone, iPad, and Mac, downloads are stored inside the app and playable offline. On Apple Watch, downloads continue in the background after you lower your wrist — they are fastest when the watch is on Wi-Fi or sitting on its charger, since transfers otherwise route through the paired iPhone over Bluetooth. If a track fails, the downloads screen shows the specific reason (server unreachable, HTTP error, or not enough space).</p>
+  </section>
+
+  <section>
+    <h2>iCloud sync</h2>
+    <p>Sign into the same iCloud account on all devices and enable <em>sync settings</em> in the app. Servers, settings, and preferences then follow you across iPhone, iPad, Mac, and Apple TV — the TV can restore your server credentials directly from iCloud during onboarding, so you never type them with the remote. Sync uses your private iCloud only; see the <a href="/privacy/">privacy policy</a>.</p>
+  </section>
+
+  <section>
+    <h2>Keyboard shortcuts (Mac)</h2>
+    <p>All of these also live in the menu bar, under <em>Playback</em>:</p>
+    <ul>
+      <li><code>Space</code> — play / pause</li>
+      <li><code>⌘→</code> / <code>⌘←</code> — next / previous track</li>
+      <li><code>⌘F</code> — search</li>
+      <li><code>⌘,</code> — settings</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Scrobbling</h2>
+    <p>Play reporting goes only to your own Navidrome server. If your server bridges to Last.fm or ListenBrainz, scrobbles flow through it — Armpit itself talks to no third party. Scrobbling can be turned off in Settings on every platform.</p>
+  </section>
+
+  <section>
+    <h2>Get help</h2>
+    <p>Found a bug, or something here doesn't cover your problem? Write to <a href="mailto:armpit@ulm0.com">armpit@ulm0.com</a> with your platform, Navidrome version, and what you expected to happen.</p>
+  </section>
+
+  <footer>
+    <a class="mono" href="/">Home</a>
+    <a class="mono" href="/privacy/">Privacy</a>
+    <a class="mono" href="/releases/">Releases</a>
+  </footer>
+
+</main>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

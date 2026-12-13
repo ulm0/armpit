@@ -1,0 +1,46 @@
+# SwiftLint config for Armpit. Used by the `lint` job in .gitlab-ci.yml.
+# Non-strict there: violations surface in the MR code-quality widget; only
+# error-severity rules fail the pipeline. Harden later with `swiftlint --strict`.
+
+included:
+  - Sources
+  - Shared
+  - TV
+  - Watch
+  - TopShelf
+  - WatchWidget
+  - Tests
+excluded:
+  - build
+  - Armpit.xcodeproj
+  - site
+
+# This codebase is deliberately terse (short local names, dense files). Mute the
+# size/style rules that fight that on purpose; keep the correctness-flavored ones.
+disabled_rules:
+  - line_length
+  - file_length
+  - type_body_length
+  - function_body_length
+  - function_parameter_count
+  - cyclomatic_complexity
+  - large_tuple
+  - todo
+  - trailing_comma
+  - nesting
+  - opening_brace          # one-line `guard ... else { ... }` bodies are idiomatic here
+
+# Two naming conventions here trip the default "alphanumeric only" check, which is ERROR severity
+# and so fails the pipeline: SCREAMING_SNAKE file-scope constants (SIDEBAR_W, SMART_RULES) and the
+# P_-prefixed private response wrappers in SubsonicClient (P_AlbumList2, P_SongsByGenre). Both are
+# deliberate, so the underscore is allowed and the case check is off — naming case is style, and
+# the correctness-flavored rules above stay untouched.
+identifier_name:
+  min_length: 1            # `m`, `t`, `i`, `id`, `nu`, `cu`, `eq` are idiomatic
+  max_length: 60
+  allowed_symbols: ["_"]
+  validates_start_with_lowercase: off   # `let P = th.P` (the player palette) and the SCREAMING_SNAKE constants
+type_name:
+  min_length: 2
+  max_length: 60
+  allowed_symbols: ["_"]

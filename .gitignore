@@ -1,0 +1,11 @@
+.DS_Store
+Armpit.xcodeproj/
+build/
+DerivedData/
+.build/
+xcuserdata/
+*.xcuserstate
+graphify-out/*
+# the graph itself travels with the repo — a clone without it has a door pointing at nothing
+!graphify-out/graph.json
+*.graphify-bak

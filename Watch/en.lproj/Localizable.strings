@@ -1,0 +1,99 @@
+/* Armpit Watch — key = source literal / format template. */
+
+"%@ used" = "%@ used";
+"%lld tracks" = "%lld tracks";
+"Albums" = "Albums";
+"Connect Bluetooth headphones" = "Connect Bluetooth headphones";
+"Couldn't load" = "Couldn't load";
+"Delete all" = "Delete all";
+"Download" = "Download";
+"Download failed" = "Download failed";
+"Downloaded" = "Downloaded";
+"Downloading %lld/%lld" = "Downloading %lld/%lld";
+"Downloads" = "Downloads";
+"Favorites" = "Favorites";
+"Library" = "Library";
+"No downloads yet" = "No downloads yet";
+"Not enough space (%@ free)" = "Not enough space (%@ free)";
+"Server unreachable" = "Server unreachable";
+"HTTP %lld" = "HTTP %lld";
+"Cancelled" = "Cancelled";
+"Nothing playing" = "Nothing playing";
+"Offline" = "Offline";
+"Pick something in Library" = "Pick something in Library";
+"Play something in Armpit on your iPhone" = "Play something in Armpit on your iPhone";
+"Playlists" = "Playlists";
+"UP NEXT" = "UP NEXT";
+"Discover" = "Discover";
+"recently added" = "recently added";
+"most played" = "most played";
+"jump back in" = "jump back in";
+"surprise me" = "surprise me";
+"Album" = "Album";
+"Playlist" = "Playlist";
+"Queue" = "Queue";
+"Up Next" = "Up Next";
+"AutoPlay" = "AutoPlay";
+"Clear" = "Clear";
+
+"search" = "search";
+"no matches" = "no matches";
+
+
+/* UX pass: icon-button accessibility labels + state feedback */
+"More" = "More";
+"Minimize" = "Minimize";
+"Add to playlist" = "Add to playlist";
+"Add to queue" = "Add to queue";
+"Play next" = "Play next";
+"Equalizer" = "Equalizer";
+"Output" = "Output";
+"Favorite" = "Favorite";
+"Go to album" = "Go to album";
+"Go to artist" = "Go to artist";
+"Copy link" = "Copy link";
+"Open" = "Open";
+"Settings" = "Settings";
+"Delete" = "Delete";
+"Volume" = "Volume";
+"Play" = "Play";
+"Pause" = "Pause";
+"Previous" = "Previous";
+"Next" = "Next";
+"Shuffle" = "Shuffle";
+"Repeat" = "Repeat";
+"Lyrics" = "Lyrics";
+"Sleep" = "Sleep";
+"Search" = "Search";
+"Nothing here" = "Nothing here";
+
+
+/* 2026-08 sweep: retry/stream errors, downloads confirm, remote pairing, playlist sort */
+"Retry" = "Retry";
+"Can't stream — check server" = "Can't stream — check server";
+"Delete all downloads?" = "Delete all downloads?";
+"Cancel" = "Cancel";
+"iPhone unreachable" = "iPhone unreachable";
+"Open Armpit on iPhone to set up" = "Open Armpit on iPhone to set up";
+"Seek" = "Seek";
+
+/* playlist sort labels — button is 9pt, keep translations ≤ 8 chars */
+"Sort" = "Sort";
+"order" = "order";
+"artist" = "artist";
+"added" = "added";
+"played" = "played";
+
+/* 2026-12 watch design pass: artists, edit mode, source tag, server switch */
+"Artists" = "Artists";
+"Artist" = "Artist";
+"%lld albums" = "%lld albums";
+"Edit" = "Edit";
+"Done" = "Done";
+"Remove" = "Remove";
+"Server changed on iPhone" = "Server changed on iPhone";
+"Playing on Watch" = "Playing on Watch";
+"Controlling iPhone" = "Controlling iPhone";
+"Show iPhone" = "Show iPhone";
+"Show Watch" = "Show Watch";
+"on iPhone" = "on iPhone";

@@ -1,0 +1,9 @@
+/* Siri App Shortcut phrases — resolved from this table, not Localizable.strings */
+"Play music in ${applicationName}" = "Play music in ${applicationName}";
+"Play something in ${applicationName}" = "Play something in ${applicationName}";
+"Pause ${applicationName}" = "Pause ${applicationName}";
+"Resume ${applicationName}" = "Resume ${applicationName}";
+"Play a playlist in ${applicationName}" = "Play a playlist in ${applicationName}";
+"Play my favorites in ${applicationName}" = "Play my favorites in ${applicationName}";
+"Shuffle my library in ${applicationName}" = "Shuffle my library in ${applicationName}";
+"Play my discover mix in ${applicationName}" = "Play my discover mix in ${applicationName}";

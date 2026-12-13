@@ -1,0 +1,720 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T00:03:20Z",
+  "title": "Design System: Armpit",
+  "extensions": {
+    "colorMeta": {
+      "signal-orange": {
+        "role": "primary",
+        "displayName": "Signal Orange",
+        "canonical": "oklch(67.6% 0.217 38.8)",
+        "tonalRamp": [
+          "#280000",
+          "#560000",
+          "#880000",
+          "#be1900",
+          "#e55115",
+          "#ff865e",
+          "#ffb493",
+          "#ffd8be"
+        ]
+      },
+      "accent-blue": {
+        "role": "accent-alternate",
+        "displayName": "Accent Blue",
+        "canonical": "oklch(57.2% 0.208 262.7)",
+        "tonalRamp": [
+          "#000332",
+          "#011d63",
+          "#0f3b9a",
+          "#225bd4",
+          "#4982f7",
+          "#7aacff",
+          "#a7d1ff",
+          "#cdefff"
+        ]
+      },
+      "accent-green": {
+        "role": "accent-alternate",
+        "displayName": "Accent Green",
+        "canonical": "oklch(56.0% 0.134 152.5)",
+        "tonalRamp": [
+          "#001201",
+          "#003110",
+          "#005427",
+          "#127a40",
+          "#489e65",
+          "#7dc090",
+          "#abe0b9",
+          "#d1fbdb"
+        ]
+      },
+      "accent-red": {
+        "role": "accent-alternate",
+        "displayName": "Accent Red",
+        "canonical": "oklch(60.3% 0.208 32.2)",
+        "tonalRamp": [
+          "#270000",
+          "#550000",
+          "#870000",
+          "#bc1c00",
+          "#e35239",
+          "#ff866f",
+          "#ffb39f",
+          "#ffd8c7"
+        ]
+      },
+      "accent-amber": {
+        "role": "accent-alternate",
+        "displayName": "Accent Amber",
+        "canonical": "oklch(80.2% 0.165 82.4)",
+        "tonalRamp": [
+          "#1a0500",
+          "#3e1e00",
+          "#663a00",
+          "#915900",
+          "#b47e00",
+          "#d3a64c",
+          "#f0cc88",
+          "#ffebb5"
+        ]
+      },
+      "accent-purple": {
+        "role": "accent-alternate",
+        "displayName": "Accent Purple",
+        "canonical": "oklch(47.9% 0.172 296.9)",
+        "tonalRamp": [
+          "#100127",
+          "#2d1553",
+          "#4e2f82",
+          "#724bb6",
+          "#9472d9",
+          "#b69df3",
+          "#d7c4ff",
+          "#f3e4ff"
+        ]
+      },
+      "accent-magenta": {
+        "role": "accent-alternate",
+        "displayName": "Accent Magenta",
+        "canonical": "oklch(58.8% 0.201 5.2)",
+        "tonalRamp": [
+          "#250006",
+          "#51001e",
+          "#820039",
+          "#b61a57",
+          "#dd4f7a",
+          "#f983a1",
+          "#ffb1c6",
+          "#ffd5e6"
+        ]
+      },
+      "accent-cyan": {
+        "role": "accent-alternate",
+        "displayName": "Accent Cyan",
+        "canonical": "oklch(70.0% 0.118 192.0)",
+        "tonalRamp": [
+          "#001111",
+          "#00312f",
+          "#005452",
+          "#007976",
+          "#149d99",
+          "#67bfbc",
+          "#9ce0dc",
+          "#c6fbf8"
+        ]
+      },
+      "putty": {
+        "role": "neutral",
+        "displayName": "Putty",
+        "canonical": "oklch(90.7% 0.008 91.5)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272624",
+          "#464541",
+          "#686661",
+          "#8b8984",
+          "#afaeaa",
+          "#d2d1cd",
+          "#efeeec"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(95.6% 0.006 84.6)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#272624",
+          "#464542",
+          "#676663",
+          "#8a8986",
+          "#afaeab",
+          "#d2d1ce",
+          "#efeeec"
+        ]
+      },
+      "putty-deep": {
+        "role": "neutral",
+        "displayName": "Putty Deep",
+        "canonical": "oklch(87.0% 0.007 88.6)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#272624",
+          "#464542",
+          "#686662",
+          "#8b8985",
+          "#afaeaa",
+          "#d2d1ce",
+          "#efeeec"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(21.8% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#5e5b55",
+        "tonalRamp": [
+          "#0c0b09",
+          "#282623",
+          "#474540",
+          "#696660",
+          "#8c8983",
+          "#b0aea9",
+          "#d3d1cd",
+          "#f0eeeb"
+        ]
+      },
+      "hair-light": {
+        "role": "neutral",
+        "displayName": "Hair Light",
+        "canonical": "rgba(0, 0, 0, 0.09)"
+      },
+      "key-border-light": {
+        "role": "neutral",
+        "displayName": "Key Border Light",
+        "canonical": "rgba(0, 0, 0, 0.07)"
+      },
+      "warm-ash": {
+        "role": "neutral",
+        "displayName": "Warm Ash",
+        "canonical": "oklch(19.6% 0.006 91.7)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#272624",
+          "#464542",
+          "#676662",
+          "#8a8985",
+          "#afaeab",
+          "#d2d1ce",
+          "#efeeec"
+        ]
+      },
+      "ash-panel": {
+        "role": "neutral",
+        "displayName": "Ash Panel",
+        "canonical": "oklch(26.1% 0.010 88.8)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#282623",
+          "#474541",
+          "#686660",
+          "#8b8983",
+          "#b0aea9",
+          "#d2d1cd",
+          "#efeeeb"
+        ]
+      },
+      "soot": {
+        "role": "neutral",
+        "displayName": "Soot",
+        "canonical": "oklch(16.4% 0.004 84.6)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#272625",
+          "#464543",
+          "#676663",
+          "#8a8986",
+          "#afaeac",
+          "#d2d1cf",
+          "#efeeed"
+        ]
+      },
+      "muted-dark": {
+        "role": "neutral",
+        "displayName": "Muted Dark",
+        "canonical": "#9d9a93",
+        "tonalRamp": [
+          "#0c0b09",
+          "#282622",
+          "#47453f",
+          "#69665f",
+          "#8c8982",
+          "#b0aea8",
+          "#d3d1cc",
+          "#f0eeea"
+        ]
+      },
+      "hair-dark": {
+        "role": "neutral",
+        "displayName": "Hair Dark",
+        "canonical": "rgba(255, 255, 255, 0.08)"
+      },
+      "key-border-dark": {
+        "role": "neutral",
+        "displayName": "Key Border Dark",
+        "canonical": "rgba(255, 255, 255, 0.06)"
+      },
+      "player-bg-light": {
+        "role": "neutral",
+        "displayName": "Player Bg Light",
+        "canonical": "oklch(91.9% 0.008 91.5)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272624",
+          "#464541",
+          "#686661",
+          "#8b8984",
+          "#afaeaa",
+          "#d2d1cd",
+          "#efeeec"
+        ]
+      },
+      "player-key-light": {
+        "role": "neutral",
+        "displayName": "Player Key Light",
+        "canonical": "oklch(96.1% 0.007 88.6)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#272624",
+          "#464542",
+          "#676662",
+          "#8b8985",
+          "#afaeaa",
+          "#d2d1ce",
+          "#efeeec"
+        ]
+      },
+      "player-icon-light": {
+        "role": "neutral",
+        "displayName": "Player Icon Light",
+        "canonical": "oklch(40.2% 0.009 88.7)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272624",
+          "#464541",
+          "#686661",
+          "#8b8984",
+          "#afaea9",
+          "#d2d1cd",
+          "#efeeeb"
+        ]
+      },
+      "player-bg-dark": {
+        "role": "neutral",
+        "displayName": "Player Bg Dark",
+        "canonical": "oklch(16.8% 0.006 91.7)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#272624",
+          "#464542",
+          "#676662",
+          "#8a8985",
+          "#afaeab",
+          "#d2d1ce",
+          "#efeeec"
+        ]
+      },
+      "player-key-dark": {
+        "role": "neutral",
+        "displayName": "Player Key Dark",
+        "canonical": "oklch(23.1% 0.010 88.8)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#282623",
+          "#474540",
+          "#686660",
+          "#8b8983",
+          "#b0aea9",
+          "#d2d1cd",
+          "#f0eeeb"
+        ]
+      },
+      "player-icon-dark": {
+        "role": "neutral",
+        "displayName": "Player Icon Dark",
+        "canonical": "oklch(84.8% 0.009 91.5)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272624",
+          "#464541",
+          "#686661",
+          "#8b8984",
+          "#afaeaa",
+          "#d2d1cd",
+          "#efeeec"
+        ]
+      },
+      "track-off-light": {
+        "role": "neutral",
+        "displayName": "Track Off Light",
+        "canonical": "oklch(84.8% 0.009 91.5)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272624",
+          "#464541",
+          "#686661",
+          "#8b8984",
+          "#afaeaa",
+          "#d2d1cd",
+          "#efeeec"
+        ]
+      },
+      "track-off-dark": {
+        "role": "neutral",
+        "displayName": "Track Off Dark",
+        "canonical": "oklch(33.7% 0.013 87.6)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#282622",
+          "#47453f",
+          "#69665e",
+          "#8c8982",
+          "#b0aea7",
+          "#d3d1cc",
+          "#f0eeea"
+        ]
+      },
+      "chip-bg-light": {
+        "role": "neutral",
+        "displayName": "Chip Bg Light",
+        "canonical": "oklch(92.5% 0.007 88.6)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#272624",
+          "#464542",
+          "#686662",
+          "#8b8985",
+          "#afaeaa",
+          "#d2d1ce",
+          "#efeeec"
+        ]
+      },
+      "chip-bg-dark": {
+        "role": "neutral",
+        "displayName": "Chip Bg Dark",
+        "canonical": "oklch(21.0% 0.008 84.6)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#282624",
+          "#474541",
+          "#686661",
+          "#8b8984",
+          "#b0aeaa",
+          "#d2d1cd",
+          "#f0eeec"
+        ]
+      },
+      "danger-light": {
+        "role": "danger",
+        "displayName": "Danger Light",
+        "canonical": "#a3241a"
+      },
+      "danger-dark": {
+        "role": "danger",
+        "displayName": "Danger Dark",
+        "canonical": "#ff7a66"
+      },
+      "on-accent-ink": {
+        "role": "on-accent",
+        "displayName": "On Accent Ink",
+        "canonical": "#161514"
+      },
+      "tv-focus-dark": {
+        "role": "neutral",
+        "displayName": "TV Focus",
+        "canonical": "#35322b"
+      },
+      "icon-cream": {
+        "role": "brand",
+        "displayName": "Icon Cream",
+        "canonical": "#e9e5dc"
+      }
+    },
+    "typographyMeta": {
+      "hero": {
+        "displayName": "Hero",
+        "purpose": "Onboarding headline only."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Lowercase screen titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Artist and sheet rows."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Track titles, form input, copy."
+      },
+      "tile-title": {
+        "displayName": "Tile Title",
+        "purpose": "Album tile and mini-player titles."
+      },
+      "label-button": {
+        "displayName": "Label Button",
+        "purpose": "Primary/secondary button labels, uppercase."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Default mono label: eyebrows, settings, counts; uppercase."
+      },
+      "label-section": {
+        "displayName": "Label Section",
+        "purpose": "Section headers, uppercase, muted."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Artist sub-lines, years, durations; case as-is."
+      }
+    },
+    "shadows": [
+      {
+        "name": "scrubber-thumb",
+        "value": "0 0 4px rgba(0,0,0,0.33)",
+        "purpose": "The only shadow: lifts the 15pt white scrubber thumb over the track."
+      },
+      {
+        "name": "key-edge",
+        "value": "inset 0 -2px 0 rgba(0,0,0,0.16)",
+        "purpose": "Bottom edge on 62pt transport keys (50% black in dark). Not a shadow: a 2pt fill strip."
+      },
+      {
+        "name": "play-key-edge",
+        "value": "inset 0 -4px 0 <accent shaded to 55%>",
+        "purpose": "4pt bottom edge on the 80pt accent play key."
+      }
+    ],
+    "motion": [
+      {
+        "name": "push-present",
+        "value": "spring(duration: 0.38, bounce: 0)",
+        "purpose": "Player open/close and screen-level transitions."
+      },
+      {
+        "name": "sheet-in",
+        "value": "spring(response: 0.3, dampingFraction: 0.8)",
+        "purpose": "Bottom sheet slide-up and scrim fade."
+      },
+      {
+        "name": "sheet-snap",
+        "value": "spring(duration: 0.25, bounce: 0)",
+        "purpose": "Sheet snapping back after a short drag."
+      },
+      {
+        "name": "toggle",
+        "value": "easeOut(0.15s)",
+        "purpose": "TE toggle thumb travel."
+      },
+      {
+        "name": "album-zoom",
+        "value": "navigationTransition(.zoom)",
+        "purpose": "Album art zooms into the album screen (phone shell)."
+      },
+      {
+        "name": "reduce-motion",
+        "value": "easeInOut(0.2s) crossfade",
+        "purpose": "Player, queue and bottom sheets under Reduce Motion: fade in place, no slide."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone-column-max",
+        "value": "700pt"
+      },
+      {
+        "name": "wide-shell",
+        "value": "900pt"
+      },
+      {
+        "name": "desktop-tile",
+        "value": "180pt"
+      },
+      {
+        "name": "desktop-min-window",
+        "value": "900x600pt"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action per screen: accent fill, white mono label.",
+      "html": "<button class=\"ds-btn-primary\">CONNECT A SERVER</button>",
+      "css": ".ds-btn-primary{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#161514;background:#ff5500;border:0;border-radius:3px;height:54px;width:100%;cursor:pointer;transition:filter .15s} .ds-btn-primary:hover{filter:brightness(.94)} .ds-btn-primary:active{filter:brightness(.88)} .ds-btn-primary:focus-visible{outline:2px solid #1a1a1a;outline-offset:2px} .ds-btn-primary:disabled{opacity:.5}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Paper key with 1pt key border; optional accent glyph.",
+      "html": "<button class=\"ds-btn-secondary\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#ff5500\" stroke-width=\"1.6\"><path d=\"M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 9.5 4.25 4.25 0 0 0 7 18z\"/></svg>RESTORE FROM ICLOUD</button>",
+      "css": ".ds-btn-secondary{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#1a1a1a;background:#f2f0ec;border:1px solid rgba(0,0,0,.07);border-radius:3px;height:54px;width:100%;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;transition:background .15s} .ds-btn-secondary:hover{background:#e8e6e1} .ds-btn-secondary:focus-visible{outline:2px solid #ff5500;outline-offset:2px}"
+    },
+    {
+      "name": "Scope Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Filter chips: Paper + key border unselected, accent fill selected.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip ds-chip-on\">THIS SERVER</button><button class=\"ds-chip\">ALL SERVERS</button></div>",
+      "css": ".ds-chips{display:flex;gap:6px} .ds-chip{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#5e5b55;background:#f2f0ec;border:1px solid rgba(0,0,0,.07);border-radius:3px;height:30px;padding:0 12px;cursor:pointer} .ds-chip:hover{color:#1a1a1a} .ds-chip-on{background:#ff5500;color:#161514;border-color:transparent} .ds-chip-on:hover{color:#161514} .ds-chip:focus-visible{outline:2px solid #ff5500;outline-offset:2px}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Mono label above a borderless Paper field; accent caret.",
+      "html": "<label class=\"ds-field\"><span>SERVER URL</span><input placeholder=\"https://music.example.net\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:6px} .ds-field span{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:9px;letter-spacing:1.5px;color:#5e5b55} .ds-field input{font-family:-apple-system,system-ui,sans-serif;font-size:15px;color:#1a1a1a;background:#f2f0ec;border:0;border-radius:3px;height:50px;padding:0 14px;caret-color:#ff5500;outline:none} .ds-field input:focus-visible{box-shadow:inset 0 0 0 1px #ff5500}"
+    },
+    {
+      "name": "TE Toggle",
+      "kind": "custom",
+      "refersTo": "toggle",
+      "description": "Squared switch with a ridged Paper thumb.",
+      "html": "<button class=\"ds-toggle\" aria-pressed=\"true\"><i></i></button> <button class=\"ds-toggle\" aria-pressed=\"false\"><i></i></button>",
+      "css": ".ds-toggle{position:relative;width:50px;height:26px;border-radius:3px;border:1px solid rgba(0,0,0,.12);background:#cfcdc7;cursor:pointer;padding:0} .ds-toggle[aria-pressed=true]{background:#ff5500;border-color:rgba(0,0,0,.18)} .ds-toggle i{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:2px;background:#f2f0ec linear-gradient(90deg,transparent 7.5px,rgba(0,0,0,.25) 7.5px,rgba(0,0,0,.25) 9px,transparent 9px,transparent 11px,rgba(0,0,0,.25) 11px,rgba(0,0,0,.25) 12.5px,transparent 12.5px) center/100% 8px no-repeat;transition:left .15s ease-out} .ds-toggle[aria-pressed=true] i{left:26px} .ds-toggle:focus-visible{outline:2px solid #1a1a1a;outline-offset:2px}"
+    },
+    {
+      "name": "Track Row",
+      "kind": "card",
+      "refersTo": "track-row",
+      "description": "38pt art, SF title, mono artist and duration, hairline below.",
+      "html": "<div class=\"ds-row\"><div class=\"ds-art\"></div><div class=\"ds-txt\"><b>Windowlicker</b><small>Aphex Twin</small></div><time>6:07</time></div>",
+      "css": ".ds-row{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid rgba(0,0,0,.09);background:#e2e0da;cursor:pointer} .ds-row:hover{background:#dcdad3} .ds-art{width:38px;height:38px;border-radius:3px;background:#2f6df0;flex:none} .ds-txt{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0} .ds-txt b{font-family:-apple-system,system-ui,sans-serif;font-weight:400;font-size:15px;color:#1a1a1a} .ds-txt small,.ds-row time{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.3px;color:#5e5b55} .ds-row time{font-size:11px;letter-spacing:0}"
+    },
+    {
+      "name": "Tab Bar",
+      "kind": "nav",
+      "refersTo": "tab-bar",
+      "description": "Putty Deep bar, hairline top, mono labels; active tab in accent.",
+      "html": "<nav class=\"ds-tabs\"><a class=\"on\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z\"/></svg>LIBRARY</a><a><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"m20 20-4.5-4.5\"/></svg>SEARCH</a><a><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg>LISTS</a></nav>",
+      "css": ".ds-tabs{display:flex;background:#d6d4cf;border-top:1px solid rgba(0,0,0,.09);padding:10px 18px 14px} .ds-tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:9px;letter-spacing:1px;color:#5e5b55;cursor:pointer} .ds-tabs a:hover{color:#1a1a1a} .ds-tabs a.on{color:#ff5500}"
+    },
+    {
+      "name": "Mini Player",
+      "kind": "custom",
+      "refersTo": "mini-player",
+      "description": "Opposite-theme bar with an accent progress line and accent play key.",
+      "html": "<div class=\"ds-mini\"><div class=\"ds-prog\"></div><div class=\"ds-mini-in\"><div class=\"ds-art\"></div><div class=\"ds-txt\"><b>Avril 14th</b><small>Aphex Twin</small></div><button class=\"ds-play\" aria-label=\"Play\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"#161514\"><path d=\"M7 4.5v15l13-7.5z\"/></svg></button></div></div>",
+      "css": ".ds-mini{background:#100f0c;border-top:1px solid rgba(255,255,255,.06)} .ds-prog{height:2px;width:38%;background:#ff5500} .ds-mini-in{display:flex;align-items:center;gap:12px;height:60px;padding:0 20px} .ds-mini .ds-art{width:40px;height:40px;border-radius:3px;background:#1f8a4c;flex:none} .ds-mini .ds-txt{flex:1;display:flex;flex-direction:column;gap:1px} .ds-mini .ds-txt b{font-family:-apple-system,system-ui,sans-serif;font-weight:400;font-size:13.5px;color:#f2f0ec} .ds-mini .ds-txt small{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:9.5px;letter-spacing:.5px;color:#ff5500} .ds-play{width:40px;height:40px;border-radius:3px;background:#ff5500;border:0;display:grid;place-items:center;cursor:pointer} .ds-play:hover{filter:brightness(.94)} .ds-play:focus-visible{outline:2px solid #f2f0ec;outline-offset:2px}"
+    },
+    {
+      "name": "Transport",
+      "kind": "custom",
+      "refersTo": "transport-play",
+      "description": "Hardware transport: 80pt accent play key with shaded bottom edge, 62pt keys, 50pt side keys.",
+      "html": "<div class=\"ds-transport\"><button class=\"ds-side on\" aria-label=\"Shuffle\">⤮</button><button class=\"ds-key\" aria-label=\"Previous\">⏮</button><button class=\"ds-bigplay\" aria-label=\"Play\"><svg width=\"34\" height=\"34\" viewBox=\"0 0 24 24\" fill=\"#161514\"><path d=\"M7 4.5v15l13-7.5z\"/></svg></button><button class=\"ds-key\" aria-label=\"Next\">⏭</button><button class=\"ds-side\" aria-label=\"Repeat\">↻</button></div>",
+      "css": ".ds-transport{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#e6e4de;padding:16px} .ds-transport button{border:0;cursor:pointer;display:grid;place-items:center} .ds-side{width:50px;height:50px;border-radius:4px;background:#f4f2ed;color:#6b6862;font-size:20px} .ds-side.on{background:rgba(255,85,0,.18);color:#ff5500} .ds-key{width:62px;height:62px;border-radius:4px;background:#f4f2ed;color:#1a1a1a;font-size:24px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.16)} .ds-bigplay{width:80px;height:80px;border-radius:5px;background:#ff5500;box-shadow:inset 0 -4px 0 #8c2f00} .ds-transport button:active{transform:translateY(1px)} .ds-transport button:focus-visible{outline:2px solid #1a1a1a;outline-offset:2px}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Destructive action: danger fill, ink by contrast, always worded.",
+      "html": "<button class=\"ds-btn-danger\">REMOVE</button>",
+      "css": ".ds-btn-danger{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:1.5px;color:#fff;background:#a3241a;border:0;border-radius:3px;height:50px;width:100%;cursor:pointer} .ds-btn-danger:hover{filter:brightness(.92)} .ds-btn-danger:focus-visible{outline:2px solid #1a1a1a;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Regular Music Player",
+    "overview": "Armpit is a music player and looks like one, with no concept on top. The identity is Teenage Engineering-inspired: warm putty and paper surfaces, one loud accent, 1pt hairlines, small square-ish corners, and lowercase light display type set against tracked uppercase JetBrains Mono labels. It reads like a well-made device: everything flat, everything labelled, nothing pretending to be glass or paper or metal.\n\nDensity is moderate and list-driven: 38–44pt art next to a system-font title and a mono meta line, separated by a hairline. Screens open with a big lowercase light title, the accent carries state (playing, selected, progress, on), and everything else stays in the warm neutrals. The same language ships on iPhone, iPad, Mac, Watch and Apple TV, scaled to each, never redrawn per OS. CarPlay, which cannot take custom fonts or colors, carries the identity through swatch-colored placeholder art.\n\nLight and dark are full peers, not an inversion filter: each has its own tuned neutrals, and the mini player and toasts deliberately use the *opposite* theme's player palette so they pop off the screen.",
+    "keyCharacteristics": [
+      "Flat fills, 1pt hairlines and key borders; depth from tone, not shadow.",
+      "Two fonts with strict jobs: SF for data, JetBrains Mono for labels.",
+      "Lowercase light display titles with negative tracking.",
+      "One user-chosen accent (default Signal Orange) for state and primary action.",
+      "3–4pt corners on almost everything; circles only for artist art.",
+      "Custom SVG glyph set rendered identically everywhere, except navigation and the ±15/30 podcast skips (SF Symbols)."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Exactly one accent is live at a time, and it means *on, selected, playing, or the primary action*. A second hue appears only as cover art or a placeholder swatch.",
+        "section": "colors"
+      },
+      {
+        "name": "The Legible Accent Rule",
+        "body": "Accent fills use the raw accent; anything *drawn in* the accent uses `accentText`; anything drawn *on* an accent fill uses `onAccent`. No accent-colored text or white-on-accent literal in screen code.",
+        "section": "colors"
+      },
+      {
+        "name": "The Peer Themes Rule",
+        "body": "Light and dark each have hand-tuned values; never derive one from the other by inversion or opacity.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Font Rule",
+        "body": "Data (track, album, artist and playlist names, lyrics, form input) is SF. Mono is *only* for eyebrows, section headers, buttons, meta, durations, track numbers, artist sub-lines and URLs. A screen set entirely in mono is wrong.",
+        "section": "typography"
+      },
+      {
+        "name": "The Real Mono Rule",
+        "body": "Always the bundled JetBrains Mono, on every platform (Watch and TV bundle it too). Never `design: .monospaced`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Capped Scale Rule",
+        "body": "All type scales with Dynamic Type: mono through `mono()` (`relativeTo: .caption`), SF data text through `.dataFont(size, weight:)` (`@ScaledMetric`, `.body` below 22pt, `.largeTitle` above), including `displayText`. The root caps the scale at `accessibility1` so dense rows survive. Never a raw `.font(.system(size:))` on text.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tone-Not-Shadow Rule",
+        "body": "To lift something, change its fill or give it a 1pt key border. The scrubber thumb is the sole exception.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Small Corner Rule",
+        "body": "Nothing exceeds 5pt except circular artist art.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** set screen titles in lowercase light SF with negative tracking (34pt, −1).",
+      "**Do** keep labels, buttons, meta and durations in the bundled JetBrains Mono, uppercase and tracked for labels, never below 9pt.",
+      "**Do** use the live accent only for state and the primary action; read it from the theme so accent changes apply everywhere at once. Fill with `accent`, draw text and glyphs in `accentText`, put `onAccent` on accent fills.",
+      "**Do** separate with 1pt hairlines and key borders, and lift with tone.",
+      "**Do** keep corners at 3–4pt (5pt max), circles only for artist art.",
+      "**Do** give every tappable target a 44pt hit area even when the visual stays smaller.",
+      "**Do** carry the same compositions to Watch, TV and Mac, scaled to the platform, using the same glyph set and fonts.",
+      "**Do** derive brand marks from the real AppIcon artwork (orange rounded square, cream corner registration crosses)."
+    ],
+    "donts": [
+      "**Don't** use `design: .monospaced` or any substitute for JetBrains Mono.",
+      "**Don't** set track, album, artist or playlist names, lyrics or form input in mono.",
+      "**Don't** add drop shadows to surfaces; the scrubber thumb is the only one.",
+      "**Don't** introduce a second accent hue in UI chrome.",
+      "**Don't** use the Red accent's hex, or any accent, for errors and destructive actions; that is `danger`.",
+      "**Don't** hard-code a palette hex in a screen or in the TV/Watch targets; add it to `Tokens.swift`.",
+      "**Don't** convey state by color alone: pair the accent with `.isSelected`, a value, or a label.",
+      "**Don't** fork the look per platform or invent a new icon for a new target."
+    ]
+  }
+}

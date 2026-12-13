@@ -1,0 +1,267 @@
+name: Armpit
+options:
+  bundleIdPrefix: com.ulm0
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+  # LastUpgradeCheck. Below the running Xcode, Xcode offers "Update to recommended settings" — and
+  # Xcode 27's upgrade drops the watch embed's platformFilter, so the Mac archive fails with the
+  # watchOS app embedded. Never take that upgrade in Xcode: bump this, and carry its settings below.
+  xcodeVersion: "27.0"
+
+packages:
+  AudioStreaming:
+    url: https://github.com/dimitris-c/AudioStreaming
+    exactVersion: 1.5.0
+
+settings:
+  base:
+    MARKETING_VERSION: "1.6.0"
+    CURRENT_PROJECT_VERSION: "9"
+    DEVELOPMENT_TEAM: Q7ZH5Y8M73
+    SWIFT_VERSION: "6.0" # Swift 6 language mode (strict concurrency)
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor # app is main-thread by default; opt out with `nonisolated`
+    VERSIONING_SYSTEM: apple-generic
+    # Xcode 27 recommended settings (what its project upgrade adds)
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: "YES"
+    CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED: "YES"
+    DEAD_CODE_STRIPPING: "YES"
+    STRING_CATALOG_GENERATE_SYMBOLS: "YES"
+
+targets:
+  Armpit:
+    type: application
+    platform: iOS
+    # shared schemes are declared here, one per target: `xcodegen generate` rewrites
+    # xcshareddata/xcschemes and drops any scheme made in Xcode (the TV one went missing that way)
+    scheme:
+      testTargets: [ArmpitTests]
+    sources:
+      - path: Sources
+      - path: Shared
+      - path: Resources
+        excludes:
+          - "Info.plist"
+          - "Armpit.entitlements"
+    supportedDestinations: [iOS, macCatalyst]
+    dependencies:
+      - package: AudioStreaming
+      - target: ArmpitWatch
+        embed: true
+        platformFilter: iOS # a watch app can't be embedded in the Mac build
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ulm0.armpit
+        PRODUCT_NAME: Armpit
+        # Xcode's General tab reads these from build settings, not from the Info.plist file — set
+        # here so a project regen doesn't blank them out and they never need retyping in the UI.
+        # (The same keys live in Resources/Info.plist, which is what actually ships.)
+        INFOPLIST_KEY_CFBundleDisplayName: Armpit
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.music
+        INFOPLIST_FILE: Resources/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Resources/Armpit.entitlements
+        # Catalyst: CarPlay entitlement is iOS-only and breaks Mac signing — swap the file per SDK
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": Resources/Armpit-Catalyst.entitlements
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1,2" # iPhone + iPad (+ real Mac app via Catalyst)
+        # SAME bundle id on the Mac (no maccatalyst. prefix): the iCloud KVS identifier and the
+        # keychain access group derive from it — a derived id split the sync store from iOS.
+        # Family 6 = the Mac idiom ("Optimize for Mac"): native metrics, no 77% iPad scaling.
+        "TARGETED_DEVICE_FAMILY[sdk=macosx*]": "6"
+        ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+        # iPhone + iPad + Mac only. supportedDestinations implies "Apple Vision (Designed for
+        # iPad)" — the phone UI in a floating visionOS window is not a shipped experience.
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: "NO"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: "YES"
+        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: >-
+          AppIcon-OrangeDark AppIcon-BlueLight AppIcon-BlueDark
+          AppIcon-GreenLight AppIcon-GreenDark AppIcon-RedLight AppIcon-RedDark
+          AppIcon-AmberLight AppIcon-AmberDark AppIcon-PurpleLight AppIcon-PurpleDark
+          AppIcon-MagentaLight AppIcon-MagentaDark AppIcon-CyanLight AppIcon-CyanDark
+
+  ArmpitWatch:
+    type: application
+    platform: watchOS
+    scheme:
+      testTargets: [ArmpitWatchTests]
+    deploymentTarget: "26.0"
+    sources:
+      - path: Watch
+      - path: Shared
+      # pure Foundation/CryptoKit/Security/Network files shared with iOS (no UIKit/AppModel)
+      - path: Sources/API/SubsonicClient.swift
+      - path: Sources/API/Auth.swift
+      - path: Sources/API/DTOs.swift
+      - path: Sources/Services/Net.swift
+      - path: Sources/Services/Keychain.swift
+      - path: Sources/Services/CacheUtil.swift # fsSafe for server-supplied ids in download filenames
+      # SVG glyph component (pure SwiftUI) + the TE mono face — design parity with iOS/TV
+      - path: Sources/Components/Icon.swift
+      - path: Sources/Theme/Tokens.swift # shared TE palette + contrast helpers
+      - path: Resources/JetBrainsMono-Regular.ttf
+    dependencies:
+      - target: ArmpitWatchWidget
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ulm0.armpit.watchkitapp
+        PRODUCT_NAME: Armpit
+        INFOPLIST_KEY_CFBundleDisplayName: Armpit
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.music
+        INFOPLIST_FILE: Watch/Info.plist
+        DEVELOPMENT_TEAM: Q7ZH5Y8M73
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "4"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "6.0"
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+
+  ArmpitWatchWidget:
+    type: app-extension
+    platform: watchOS
+    scheme: {}
+    deploymentTarget: "26.0"
+    sources:
+      - path: WatchWidget
+      # same SVG glyph component + mono face as the watch app — design parity, no new assets
+      - path: Sources/Components/Icon.swift
+      - path: Resources/JetBrainsMono-Regular.ttf
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ulm0.armpit.watchkitapp.widget # must be prefixed by the watch app's id
+        INFOPLIST_FILE: WatchWidget/Info.plist
+        DEVELOPMENT_TEAM: Q7ZH5Y8M73
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "4"
+        SWIFT_VERSION: "6.0"
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+        SKIP_INSTALL: "YES"
+
+  ArmpitTV:
+    type: application
+    platform: tvOS
+    scheme:
+      testTargets: [ArmpitTVTests]
+    deploymentTarget: "26.0"
+    sources:
+      - path: TV
+        excludes:
+          - "Armpit.entitlements"
+      # pure Foundation/CryptoKit/Security/Network files shared with iOS (no UIKit/AppModel)
+      - path: Sources/API/SubsonicClient.swift
+      - path: Sources/API/Auth.swift
+      - path: Sources/API/DTOs.swift
+      - path: Sources/Services/Net.swift
+      - path: Sources/Services/Keychain.swift
+      # pure Foundation: fsSafe filenames + FIFO eviction for the TV artwork disk cache (ArtStore)
+      - path: Sources/Services/CacheUtil.swift
+      # shared playback engine + SVG glyph component (pure SwiftUI) — same audio path as the phone
+      - path: Sources/Audio/AudioEngine.swift
+      - path: Sources/Components/Icon.swift
+      - path: Sources/Theme/Tokens.swift # shared TE palette + contrast helpers
+      - path: Shared/CloudServer.swift
+      - path: Resources/JetBrainsMono-Regular.ttf
+    dependencies:
+      - package: AudioStreaming
+      - target: ArmpitTVTopShelf
+        embed: true
+    settings:
+      base:
+        # SAME bundle id as the iPhone app: universal purchase — one App Store record,
+        # the tvOS version lives under the existing Armpit app. (The app group keeps its
+        # historical group.com.ulm0.armpit.tv name; group ids are independent of bundle ids.)
+        PRODUCT_BUNDLE_IDENTIFIER: com.ulm0.armpit
+        PRODUCT_NAME: Armpit
+        INFOPLIST_KEY_CFBundleDisplayName: Armpit
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.music
+        INFOPLIST_FILE: TV/Info.plist
+        CODE_SIGN_ENTITLEMENTS: TV/Armpit.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: "App Icon & Top Shelf Image"
+        DEVELOPMENT_TEAM: Q7ZH5Y8M73
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "3"
+        SWIFT_VERSION: "6.0"
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+
+  ArmpitTVTopShelf:
+    type: app-extension
+    platform: tvOS
+    scheme: {}
+    deploymentTarget: "26.0"
+    sources:
+      - path: TopShelf
+      # pure Foundation shared API files; token+salt come from the keychain item in the app group
+      - path: Sources/API/SubsonicClient.swift
+      - path: Sources/API/Auth.swift
+      - path: Sources/API/DTOs.swift
+      - path: Sources/Services/Net.swift
+      - path: Sources/Services/Keychain.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ulm0.armpit.topshelf # must be prefixed by the parent app's id
+        INFOPLIST_FILE: TopShelf/Info.plist
+        CODE_SIGN_ENTITLEMENTS: TopShelf/TopShelf.entitlements
+        DEVELOPMENT_TEAM: Q7ZH5Y8M73
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "3"
+        SWIFT_VERSION: "6.0"
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+        SKIP_INSTALL: "YES"
+
+  ArmpitTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/ArmpitTests
+    dependencies:
+      - target: Armpit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ulm0.armpit.tests
+        GENERATE_INFOPLIST_FILE: "YES"
+        SWIFT_VERSION: "6.0" # Swift 6 language mode; nonisolated default so XCTestCase's init matches
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+
+  # pure logic of the TV / watch apps (players' queue arithmetic, cloud-sync diff, download index
+  # repair), hosted in the app so @testable import reaches it
+  ArmpitTVTests:
+    type: bundle.unit-test
+    platform: tvOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: Tests/ArmpitTVTests
+    dependencies:
+      - target: ArmpitTV
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ulm0.armpit.tvtests
+        GENERATE_INFOPLIST_FILE: "YES"
+        SWIFT_VERSION: "6.0"
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+        # the host app's product is Armpit.app (PRODUCT_NAME), not <target>.app
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Armpit.app/Armpit"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
+  ArmpitWatchTests:
+    type: bundle.unit-test
+    platform: watchOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: Tests/ArmpitWatchTests
+    dependencies:
+      - target: ArmpitWatch
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ulm0.armpit.watchkitapp.tests
+        GENERATE_INFOPLIST_FILE: "YES"
+        SWIFT_VERSION: "6.0"
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+        # the host app's product is Armpit.app (PRODUCT_NAME), not <target>.app
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Armpit.app/Armpit"
+        BUNDLE_LOADER: "$(TEST_HOST)"
