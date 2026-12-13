@@ -27,4 +27,4 @@ jobs:
           path-to-signatures: signatures/cla.json
           path-to-document: https://github.com/ulm0/armpit/blob/main/CLA.md
           branch: cla-signatures
-          allowlist: ulm0,renovate[bot],dependabot[bot]
+          allowlist: ulm0,Claude,renovate[bot],dependabot[bot] # Claude: Co-Authored-By trailer on maintainer commits
