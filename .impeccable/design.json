@@ -19,6 +19,11 @@
           "#ffd8be"
         ]
       },
+      "accent-text-light": {
+        "role": "primary-text",
+        "displayName": "Accent Text (light)",
+        "canonical": "oklch(46.6% 0.145 40.2)"
+      },
       "accent-blue": {
         "role": "accent-alternate",
         "displayName": "Accent Blue",

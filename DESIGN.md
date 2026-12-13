@@ -3,6 +3,7 @@ name: Armpit
 description: A regular music player, i'm telling-you. One flat, hairline, mono-labelled design language across every Apple device.
 colors:
   signal-orange: "#ff5500"
+  accent-text-light: "#993300"
   accent-blue: "#2f6df0"
   accent-green: "#1f8a4c"
   accent-red: "#e23b1e"
@@ -201,7 +202,7 @@ Warm, slightly yellowed greys with a single saturated accent the user can swap l
 - **Accent roles** (computed in `Theme` from `Sources/Theme/Tokens.swift`, never hand-picked):
   - `accent`: the raw hex, for **fills only** (buttons, chips, play keys, progress, toggle-on, dots).
   - `onAccent`: label and glyph ink on an accent fill. White or `on-accent-ink`, whichever contrasts more: Orange, Amber and Cyan take ink; Blue, Green, Red, Purple and Magenta take white.
-  - `accentText`: the accent as text or glyph, shaded until it reaches 4.5:1 on the theme's least favorable surface (Putty Deep in light, Ash Panel in dark). `accentTextPM` does the same on the inverted mini player and desktop player bar.
+  - `accentText`: the accent as text or glyph, shaded until it reaches 4.5:1 on the theme's least favorable surface (Putty Deep in light, Ash Panel in dark).  For Signal Orange in light that is `accent-text-light` #993300 (the website uses the same value); in dark the raw orange already passes. `accentTextPM` does the same on the inverted mini player and desktop player bar.
 - **Alternate accents** (`accent-blue`, `accent-green`, `accent-red`, `accent-amber`, `accent-purple`, `accent-magenta`, `accent-cyan`): the user picks one in Settings; it replaces Signal Orange everywhere at once, including the dynamic app icon. Design for "the accent", never for orange specifically.
 
 ### Neutral (light)
