@@ -18,7 +18,7 @@ packages:
 settings:
   base:
     MARKETING_VERSION: "2.0.0"
-    CURRENT_PROJECT_VERSION: "10"
+    CURRENT_PROJECT_VERSION: "11"
     DEVELOPMENT_TEAM: Q7ZH5Y8M73
     SWIFT_VERSION: "6.0" # Swift 6 language mode (strict concurrency)
     SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor # app is main-thread by default; opt out with `nonisolated`
