@@ -141,4 +141,4 @@ Third-party code and fonts (AudioStreaming, MIT; JetBrains Mono, SIL OFL 1.1) ar
 
 ## Contributing
 
-Pull requests are welcome. Before the first one is merged, a bot asks you to sign the [Contributor License Agreement](CLA.md) with a single comment. You keep your copyright; the agreement lets the project keep shipping on the App Store while every version stays open source under the GPL v3.
+Pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, checks and conventions. Before the first one is merged, a bot asks you to sign the [Contributor License Agreement](CLA.md) with a single comment. You keep your copyright; the agreement lets the project keep shipping on the App Store while every version stays open source under the GPL v3.
