@@ -57,7 +57,6 @@
 ## Phase 6: Polish & Cross-Cutting
 
 - [X] T010 Build iOS with the embedded watch app, tvOS, and Mac Catalyst; run the unit suite on the iOS simulator
-- [X] T011 Run `graphify update .` after the code edits
 
 ## Dependencies & Execution Order
 
