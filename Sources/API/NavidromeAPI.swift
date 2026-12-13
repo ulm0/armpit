@@ -25,9 +25,9 @@ enum Navidrome {
     @discardableResult
     static func login(_ server: Server, password: String) async -> Bool {
         let body = try? JSONSerialization.data(withJSONObject: ["username": server.username, "password": password])
-        guard let (data, resp) = try? await firstReachable(server, "/auth/login", idempotent: true) { rq in
+        guard let (data, resp) = try? await firstReachable(server, "/auth/login", idempotent: true, { rq in
                   rq.httpMethod = "POST"; rq.setValue("application/json", forHTTPHeaderField: "Content-Type"); rq.httpBody = body
-              },
+              }),
               (resp as? HTTPURLResponse)?.statusCode == 200,
               let tok = try? JSONDecoder().decode(LoginResp.self, from: data).token else { return false }
         Credentials.setNd(server.id, password: password, token: tok)

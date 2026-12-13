@@ -57,6 +57,9 @@ final class AudioEngine {
         if let p = _player { return p }
         let p = AudioEngine.makePlayer()
         p.delegate = self
+        // a node still owned by a previous engine makes attachNode raise an NSException (crash
+        // reports, tvOS 1.4: error → rebuild → next track). rebuild() detaches it; this covers any path that doesn't
+        eq.engine?.detach(eq)
         p.attach(node: eq)
         p.volume = Float(rgVolume) // set before it existed (setVolume no longer builds it)
         _player = p

@@ -1,9 +1,12 @@
-## graphify
+# Agent instructions
 
-This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) first: setup, layout, checks, code conventions, localization and commit style all apply to agents too.
 
-Rules:
-- For codebase questions, first run `graphify query "<question>"` when graphify-out/graph.json exists. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
-- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
-- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
-- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+On top of it:
+
+- Generate the project with `xcodegen generate`; never edit or commit `Armpit.xcodeproj`.
+- Verify with `scripts/test-all.sh` (or the narrowest `xcodebuild test -only-testing:` run that covers the change) before saying a change works.
+- Do not launch a signed Mac Catalyst build: it shares the bundle id and iCloud container with real installs. Simulators are fine.
+- Any new user-facing string goes into all four languages (en, es, de, fr), in `Resources/` and, for tvOS, `TV/`.
+- Never commit signing secrets, server credentials or personal data. Test fixtures use the stubs in `scripts/test-stubs.py`.
+- Keep diffs minimal; do not reformat or rename code you are not changing.

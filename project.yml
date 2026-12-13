@@ -18,7 +18,7 @@ packages:
 settings:
   base:
     MARKETING_VERSION: "2.0.0"
-    CURRENT_PROJECT_VERSION: "10"
+    CURRENT_PROJECT_VERSION: "11"
     DEVELOPMENT_TEAM: Q7ZH5Y8M73
     SWIFT_VERSION: "6.0" # Swift 6 language mode (strict concurrency)
     SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor # app is main-thread by default; opt out with `nonisolated`
@@ -101,6 +101,7 @@ targets:
       - path: Sources/Components/Icon.swift
       - path: Sources/Theme/Tokens.swift # shared TE palette + contrast helpers
       - path: Resources/JetBrainsMono-Regular.ttf
+      - path: Resources/Acknowledgements.txt # MIT/OFL notices travel with the binary
     dependencies:
       - target: ArmpitWatchWidget
         embed: true
@@ -129,6 +130,7 @@ targets:
       # same SVG glyph component + mono face as the watch app — design parity, no new assets
       - path: Sources/Components/Icon.swift
       - path: Resources/JetBrainsMono-Regular.ttf
+      - path: Resources/Acknowledgements.txt # MIT/OFL notices travel with the binary
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ulm0.armpit.watchkitapp.widget # must be prefixed by the watch app's id
@@ -165,6 +167,7 @@ targets:
       - path: Sources/Theme/Tokens.swift # shared TE palette + contrast helpers
       - path: Shared/CloudServer.swift
       - path: Resources/JetBrainsMono-Regular.ttf
+      - path: Resources/Acknowledgements.txt # MIT/OFL notices travel with the binary
     dependencies:
       - package: AudioStreaming
       - target: ArmpitTVTopShelf

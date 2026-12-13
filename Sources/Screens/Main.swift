@@ -354,6 +354,29 @@ private struct TabBar: View {
 
 // now-playing resolution (port of hooks.ts useNowPlaying)
 struct NP { var title: String; var artist: String; var color: String; var coverArt: String?; var sec: Int; var dur: String; var star: Bool; var fmt: String?; var bitRate: Int?; var sampleRate: Int? }
+/// What actually reaches the decoder when it isn't the source file: "MP3 · 192k" for an mp3 transcode,
+/// "≤ 192k" when the server transcodes past a bitrate cap, the container of a transcoded download or
+/// cache copy. nil = the original plays untouched. (A FLAC shown while an MP3 plays read as "not transcoding".)
+func deliveredFormat(_ m: AppModel) -> String? {
+    guard m.npOverride == nil, let t = m.queue[safe: m.queueIndex], let src = t.fmt?.lowercased() else { return nil }
+    if let path = Downloads.offlinePath(t.id) ?? AudioCache.cachedPath(t.id) {
+        let ext = URL(fileURLWithPath: path).pathExtension.lowercased()
+        let same: Set<String> = ["m4a", "alac", "aac", "mp4"] // one container, several codec names
+        return ext.isEmpty || ext == src || (same.contains(ext) && same.contains(src)) ? nil : ext.uppercased()
+    }
+    let p = NetPath.isExpensive ? m.stream.cellular : m.stream.wifi
+    let rate = Int(p.rate) // nil = "nolimit"
+    switch p.fmt {
+    case .original: return nil
+    case .mp3:
+        if src == "mp3", rate.map({ (t.bitRate ?? 0) <= $0 }) ?? true { return nil }
+        return "MP3" + (rate.map { " · \($0)k" } ?? "")
+    case .server:
+        guard let rate, let br = t.bitRate, br > rate else { return nil }
+        return "≤ \(rate)k"
+    }
+}
+
 func nowPlaying(_ m: AppModel) -> NP {
     // coverArt: episodes carry real artwork; `art` stays the hex swatch fallback (radio has none)
     if let ov = m.npOverride { return NP(title: ov.title, artist: ov.artist, color: ov.art.isEmpty ? "#161514" : ov.art, coverArt: ov.coverArt, sec: 0, dur: "", star: false, fmt: nil, bitRate: nil, sampleRate: nil) }
