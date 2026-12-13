@@ -196,13 +196,14 @@ struct PlayerView: View {
         // full playback chain. (volume is the system volume — hardware buttons own it)
         Button { m.showSignal = true } label: {
             let external = m.output != "phone"
-            let lossless = (np.fmt?.lowercased()).map { LOSSLESS.contains($0) } ?? false
+            let delivered = deliveredFormat(m)
+            let lossless = delivered == nil && ((np.fmt?.lowercased()).map { LOSSLESS.contains($0) } ?? false)
             HStack(spacing: 12) {
                 Circle().fill(np.fmt == nil || lossless ? th.accent : P.muted).frame(width: 8, height: 8)
                 VStack(alignment: .leading, spacing: 3) {
-                    mono(signalLine(np), 10, tracking: 0.5, upper: false).foregroundStyle(P.ink).lineLimit(1)
+                    mono(signalLine(np, delivered), 10, tracking: 0.5, upper: false).foregroundStyle(P.ink).lineLimit(1)
                     if np.fmt != nil {
-                        mono(lossless ? "lossless" : "lossy", 9, tracking: 1.5).foregroundStyle(lossless ? th.accentText : P.muted)
+                        mono(delivered != nil ? "transcoded" : lossless ? "lossless" : "lossy", 9, tracking: 1.5).foregroundStyle(lossless ? th.accentText : P.muted)
                     }
                 }
                 Spacer(minLength: 10)
@@ -219,9 +220,11 @@ struct PlayerView: View {
 
     private func rateLabel(_ r: Double) -> String { r == r.rounded() ? "\(Int(r))×" : "\(r)×" }
 
-    /// "WAV · 44.1kHz · 1411k" — everything known about the source; "live stream" for overrides.
-    private func signalLine(_ np: NP) -> String {
+    /// "WAV · 44.1kHz · 1411k" — everything known about the source; "FLAC → MP3 · 192k" when what
+    /// plays is a transcode; "live stream" for overrides.
+    private func signalLine(_ np: NP, _ delivered: String?) -> String {
         guard let f = np.fmt else { return String(localized: "live stream") }
+        if let delivered { return "\(f.uppercased()) → \(delivered)" }
         var parts = [f.uppercased()]
         if let sr = np.sampleRate { parts.append("\(Double(Int(Double(sr) / 100)) / 10)kHz") }
         if let br = np.bitRate { parts.append("\(br)k") }

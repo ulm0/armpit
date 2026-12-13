@@ -365,12 +365,13 @@ private struct MacPlayerBar: View {
 
             // right: signal path (Roon-style) → full chain sheet
             Button { m.showSignal = true } label: {
-                let lossless = (np.fmt?.lowercased()).map { LOSSLESS_FMTS.contains($0) } ?? false
+                let delivered = deliveredFormat(m)
+                let lossless = delivered == nil && ((np.fmt?.lowercased()).map { LOSSLESS_FMTS.contains($0) } ?? false)
                 HStack(spacing: 10) {
                     Spacer(minLength: 0)
                     Circle().fill(np.fmt == nil || lossless ? th.accent : PM.muted).frame(width: 7, height: 7)
                     VStack(alignment: .leading, spacing: 2) {
-                        mono(signalText(np), 9.5, tracking: 0.5, upper: false).foregroundStyle(PM.ink).lineLimit(1)
+                        mono(signalText(np, delivered), 9.5, tracking: 0.5, upper: false).foregroundStyle(PM.ink).lineLimit(1)
                         mono(m.output == "phone" ? thisDevice : m.output, 9, tracking: 1.5, verbatim: m.output != "phone").foregroundStyle(m.output == "phone" ? PM.muted : th.accentTextPM).lineLimit(1)
                     }
                 }
@@ -415,8 +416,9 @@ private struct MacPlayerBar: View {
     }
 
     /// "FLAC · 44.1kHz · 1411k" — same shape as the player's signal card; "live stream" for overrides.
-    private func signalText(_ np: NP) -> String {
+    private func signalText(_ np: NP, _ delivered: String?) -> String {
         guard let f = np.fmt else { return String(localized: "live stream") }
+        if let delivered { return "\(f.uppercased()) → \(delivered)" }
         var parts = [f.uppercased()]
         if let sr = np.sampleRate { parts.append("\(Double(Int(Double(sr) / 100)) / 10)kHz") }
         if let br = np.bitRate { parts.append("\(br)k") }
