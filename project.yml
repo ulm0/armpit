@@ -13,7 +13,7 @@ options:
 packages:
   AudioStreaming:
     url: https://github.com/dimitris-c/AudioStreaming
-    exactVersion: 1.5.0
+    exactVersion: 1.5.1
 
 settings:
   base:
